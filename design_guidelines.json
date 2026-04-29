@@ -1,0 +1,169 @@
+{
+  "theme": "Light",
+  "archetype": "Organic & Earthy / Vibrant African",
+  "domain": "Ecommerce (Afro hair, skin care, perfumes)",
+  "aesthetic": "Vibrant, colorful, modern African-inspired, high-end editorial",
+  "technology_rules": {
+    "framework": "ReactJS + TypeScript",
+    "styling": "SCSS Modules (Pure CSS/SCSS). DO NOT USE Tailwind CSS.",
+    "testing": "All interactive and key informational elements MUST include `data-testid` attribute (kebab-case, role-based)."
+  },
+  "colors": {
+    "primary": "#0A3D31",
+    "secondary": "#C96A4E",
+    "accent": "#D49A36",
+    "background_base": "#FAF7F2",
+    "surface": "#FFFFFF",
+    "text_main": "#1A2B26",
+    "text_muted": "#5C736A",
+    "border": "#E5DFD3",
+    "success": "#2E7D32",
+    "error": "#D32F2F"
+  },
+  "typography": {
+    "heading_font": "'Cormorant Garamond', serif",
+    "body_font": "'Manrope', sans-serif",
+    "scales": {
+      "h1": "font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.1; letter-spacing: -0.02em; font-weight: 400;",
+      "h2": "font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; letter-spacing: -0.01em; font-weight: 400;",
+      "h3": "font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.3;",
+      "body_large": "font-size: 1.125rem; line-height: 1.6;",
+      "body_base": "font-size: 1rem; line-height: 1.5;",
+      "caption": "font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.1em;"
+    }
+  },
+  "layout_spacing": {
+    "grid_system": "CSS Grid, 12-column desktop, 1-column mobile.",
+    "spacing_scale": {
+      "xs": "0.25rem",
+      "sm": "0.5rem",
+      "md": "1rem",
+      "lg": "2rem",
+      "xl": "4rem",
+      "xxl": "8rem"
+    },
+    "border_radius": {
+      "sm": "4px",
+      "md": "8px",
+      "lg": "16px",
+      "full": "9999px"
+    }
+  },
+  "ui_components": {
+    "buttons": {
+      "primary": "Background: Deep Emerald, Text: White, Border-radius: 4px, Hover: slightly lighter emerald, smooth transition.",
+      "secondary": "Background: Transparent, Border: 1px solid Deep Emerald, Text: Deep Emerald."
+    },
+    "cards": {
+      "product_card": "Background: Surface (White), Border: 1px solid #E5DFD3, padding: 1rem. Image takes top 70%, text/price bottom 30%. Add Add-to-cart button on hover."
+    },
+    "header": {
+      "style": "Sticky header with backdrop-filter (glassmorphism if over hero) or solid Warm Cream background. Logo centered or left, nav links spread."
+    },
+    "hero": {
+      "style": "Full width or large contained block. Overlay text with 30% black gradient if over image. High contrast for readability."
+    }
+  },
+  "media": {
+    "hero_beauty_afro": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/6f8cc35b-a98d-40aa-aa7f-709ca44c3118/images/de8074576a97cc0df338638197541401cc8754782f091f74907b04d36ca50d89.png",
+      "description": "High-end editorial photography of a beautiful black woman with glowing skin and perfectly styled natural afro hair, warm golden hour lighting",
+      "usage": "Homepage Hero background or Featured Story section."
+    },
+    "product_perfume_sample": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/6f8cc35b-a98d-40aa-aa7f-709ca44c3118/images/da917c61aa01d62e5cf9e361b3227d207fc6d26656a53ff0286fb118c4b236d7.png",
+      "description": "Premium luxury arabic oriental perfume bottle",
+      "usage": "Perfume category feature or banner."
+    },
+    "skincare_shea_butter": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/6f8cc35b-a98d-40aa-aa7f-709ca44c3118/images/7b33fbf676119c3fc6742dee1c81e0e29982ecd7f6afbafa877a4a6693a99c17.png",
+      "description": "Rich yellow shea butter in a minimal modern terracotta jar",
+      "usage": "Skincare category feature image."
+    },
+    "lifestyle_model_1": {
+      "url": "https://images.unsplash.com/photo-1650702968824-ba576ef696ab?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHw0fHxibGFjayUyMHdvbWFuJTIwbmF0dXJhbCUyMGhhaXIlMjBiZWF1dHklMjBza2luJTIwY2FyZXxlbnwwfHx8fDE3Nzc0Njc3MjN8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Black woman natural hair beauty skin care - close up",
+      "usage": "About Us or Skin Care category banner."
+    },
+    "lifestyle_model_2": {
+      "url": "https://images.unsplash.com/photo-1543586309-e20335232896?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHwyfHxibGFjayUyMHdvbWFuJTIwbmF0dXJhbCUyMGhhaXIlMjBiZWF1dHklMjBza2luJTIwY2FyZXxlbnwwfHx8fDE3Nzc0Njc3MjN8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Smiling black woman holding neck",
+      "usage": "Hair Care category banner or testimonials."
+    },
+    "product_real_1": {
+      "url": "https://afrometis.com/cdn/shop/files/1_55752b34-86ee-4fea-b8a8-715dff8fdec9.png",
+      "description": "Betty's Gel Corps Apaisant à l'Aloe Vera",
+      "usage": "Product grid item."
+    },
+    "product_real_2": {
+      "url": "https://afrometis.com/cdn/shop/products/71aHHcb9L1L._AC_SL1500.jpg",
+      "description": "Clere BP Glycérine pure",
+      "usage": "Product grid item."
+    },
+    "trustpilot_badge": {
+      "url": "https://cdn.shopify.com/s/files/1/0685/0307/7137/t/10/assets/pagetify-file-1723633299580.svg",
+      "description": "Trustpilot Excellent Rating Badge",
+      "usage": "Homepage Trust section and Product Detail pages"
+    }
+  },
+  "pages": {
+    "homepage": {
+      "sections": [
+        "Header with Nav & Cart Drawer toggle",
+        "Hero Section (Full width image `hero_beauty_afro`, large serif headline, CTA)",
+        "Marquee (Brand names or 'Afrometis - le site dédié à vos cheveux afro' rolling text)",
+        "Featured Categories (Bento Grid: Cheveux, Peau, Parfums, Maquillage)",
+        "Best Sellers Carousel (Product Cards)",
+        "Brand Showcase (Grid of logos or names like Aunt Jackie's, Cantu, etc.)",
+        "Trust & Process (You buy -> We pack -> We ship -> Enjoy)",
+        "Newsletter Signup (Warm Terracotta background)",
+        "Footer"
+      ]
+    },
+    "products_listing": {
+      "sections": [
+        "Header",
+        "Category Banner (Uses lifestyle models)",
+        "Sidebar Filters (Categories, Brands, Price)",
+        "Product Grid (3-4 columns desktop, 1-2 mobile)",
+        "Footer"
+      ]
+    },
+    "product_detail": {
+      "sections": [
+        "Breadcrumbs",
+        "Product Gallery (Left) & Info (Right)",
+        "Price, Reviews Badge, Add to Cart",
+        "Description & Ingredients Tabs",
+        "Related Products",
+        "Footer"
+      ]
+    },
+    "about": {
+      "sections": [
+        "Story Hero",
+        "Mission & Values",
+        "Team/Community Images"
+      ]
+    },
+    "contact": {
+      "sections": [
+        "Contact Form",
+        "WhatsApp CTA",
+        "Store Info"
+      ]
+    }
+  },
+  "instructions_to_main_agent": [
+    "You MUST use ReactJS + TypeScript + pure SCSS Modules for styling. DO NOT install or use Tailwind CSS.",
+    "Map all class names in SCSS modules. Do not write inline styles unless absolutely necessary.",
+    "Implement the 'Organic & Earthy' theme utilizing the exact hex codes provided in `colors`.",
+    "Use Google Fonts: 'Cormorant Garamond' for headings and 'Manrope' for body text. Load them in index.html.",
+    "Include `data-testid` on all interactive elements (buttons, links, inputs, cart toggles).",
+    "Populate the site with the exact images provided in the `media` object. Do not use generic placeholders.",
+    "Create a visual cart drawer that slides in from the right.",
+    "Add hover animations (e.g., product images slightly scaling up, buttons changing background color) using CSS transitions.",
+    "Ensure mobile responsiveness using standard CSS media queries within your SCSS files.",
+    "Include Lucide React or React Icons for UI iconography (cart, user, search, star ratings)."
+  ]
+}
