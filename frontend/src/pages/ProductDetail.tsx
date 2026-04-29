@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Star, Truck, ShieldCheck, Leaf, Plus, Minus, Heart } from "lucide-react";
 import { getProductBySlug, products } from "../data/products";
+import { getBrandName } from "../data/brands";
 import { useCart } from "../context/CartContext";
 import ProductCard from "../components/ProductCard/ProductCard";
 import styles from "./ProductDetail.module.scss";
@@ -58,7 +59,7 @@ const ProductDetail = () => {
 
         <div className={styles.info}>
           <span className={styles.brand} data-testid="detail-brand">
-            {product.brand.replace(/-/g, " ")}
+            {getBrandName(product.brand)}
           </span>
           <h1 className={styles.title}>{product.name}</h1>
 

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Star, ShoppingBag } from "lucide-react";
 import { Product } from "../../types";
 import { useCart } from "../../context/CartContext";
+import { getBrandName } from "../../data/brands";
 import styles from "./ProductCard.module.scss";
 
 interface Props {
@@ -69,7 +70,7 @@ const ProductCard = ({ product, variant = "default" }: Props) => {
 
       <div className={styles.body}>
         <span className={styles.brand} data-testid={`brand-${product.slug}`}>
-          {product.brand.replace(/-/g, " ")}
+          {getBrandName(product.brand)}
         </span>
         <h3 className={styles.title}>
           <Link to={`/products/${product.slug}`}>{product.name}</Link>

@@ -1,6 +1,7 @@
 import { X, Plus, Minus, Trash2, ShoppingBag } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
+import { getBrandName } from "../../data/brands";
 import styles from "./CartDrawer.module.scss";
 
 const CartDrawer = () => {
@@ -75,7 +76,7 @@ const CartDrawer = () => {
                   </Link>
                   <div className={styles.info}>
                     <span className={styles.brand}>
-                      {it.brand.replace(/-/g, " ")}
+                      {getBrandName(it.brand)}
                     </span>
                     <Link
                       to={`/products/${it.slug}`}

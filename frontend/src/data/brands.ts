@@ -1,5 +1,14 @@
 import { Brand } from "../types";
 
+export const getBrandName = (slug: string): string => {
+  const b = brands.find((x) => x.slug === slug);
+  if (b) return b.name;
+  return slug
+    .split("-")
+    .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
+    .join(" ");
+};
+
 export const brands: Brand[] = [
   { slug: "aunt-jackies", name: "Aunt Jackie's", origin: "USA" },
   { slug: "cantu", name: "Cantu", origin: "USA" },
