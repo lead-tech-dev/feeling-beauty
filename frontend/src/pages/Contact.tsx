@@ -124,8 +124,8 @@ const Contact = () => {
               <Phone size={20} />
             </div>
             <h3>Téléphone</h3>
-            <a href="tel:+33000000000">+33 0 00 00 00 00</a>
-            <p>Lun-Ven 9h-18h</p>
+            <a href="tel:+33148203886">01 48 20 38 86</a>
+            <p>Lun–Sam · 10h–20h</p>
           </div>
           <div className={styles.infoCard}>
             <div className={styles.infoIcon}>
@@ -133,7 +133,7 @@ const Contact = () => {
             </div>
             <h3>WhatsApp</h3>
             <a
-              href="https://wa.me/33000000000"
+              href="https://wa.me/33148203886"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -145,12 +145,40 @@ const Contact = () => {
             <div className={styles.infoIcon}>
               <MapPin size={20} />
             </div>
-            <h3>Adresse</h3>
-            <span>Paris, France</span>
-            <p>Livraison Europe & International</p>
+            <h3>Boutique</h3>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=18+Rue+de+la+R%C3%A9publique%2C+93200+Saint-Denis"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              18 Rue de la République, 93200 Saint-Denis
+            </a>
+            <p>Ouvert · Ferme à 20h · Plus Code W9P4+FJ</p>
           </div>
         </aside>
       </div>
+
+      <section className={styles.mapSection} data-testid="contact-map">
+        <div className={styles.mapHeader}>
+          <span className={styles.eyebrow}>Notre boutique</span>
+          <h2 className={styles.mapTitle}>
+            Venez nous rendre <em>visite</em>
+          </h2>
+          <p>
+            18 Rue de la République, 93200 Saint-Denis · Ouvert aujourd'hui,
+            ferme à 20h.
+          </p>
+        </div>
+        <div className={styles.mapWrap}>
+          <iframe
+            title="Feeling Beauty - Saint-Denis"
+            src="https://www.google.com/maps?q=18+Rue+de+la+R%C3%A9publique%2C+93200+Saint-Denis&output=embed"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        </div>
+      </section>
     </div>
   );
 };

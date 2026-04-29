@@ -149,14 +149,13 @@ const Footer = () => {
               </a>
             </li>
             <li>
-              <a href="tel:+33000000000">
-                <Phone size={14} /> +33 0 00 00 00 00
+              <a href="tel:+33148203886">
+                <Phone size={14} /> 01 48 20 38 86
               </a>
             </li>
             <li>
               <span>
-                <MapPin size={14} /> Paris &middot; Livraison Europe &amp;
-                International
+                <MapPin size={14} /> 18 Rue de la République · 93200 Saint-Denis
               </span>
             </li>
           </ul>
