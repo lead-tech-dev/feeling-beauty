@@ -53,8 +53,8 @@ const Footer = () => {
       <div className={styles.main}>
         <div className={styles.col}>
           <Link to="/" className={styles.brand}>
-            <span className={styles.brandMark}>A</span>
-            <span>Afrométis</span>
+            <span className={styles.brandMark}>F</span>
+            <span>Feeling Beauty</span>
           </Link>
           <p className={styles.tagline}>
             Le site dédié à votre beauté afro. Soins capillaires, soins de la
@@ -144,8 +144,8 @@ const Footer = () => {
           <h4 className={styles.colTitle}>Service Client</h4>
           <ul className={styles.list}>
             <li>
-              <a href="mailto:hello@afrometis.com">
-                <Mail size={14} /> hello@afrometis.com
+              <a href="mailto:hello@feelingbeauty.com">
+                <Mail size={14} /> hello@feelingbeauty.com
               </a>
             </li>
             <li>
@@ -170,7 +170,7 @@ const Footer = () => {
       </div>
 
       <div className={styles.bottom}>
-        <p>© {year} Afrométis. Tous droits réservés.</p>
+        <p>© {year} Feeling Beauty. Tous droits réservés.</p>
         <p className={styles.madeWith}>
           Conçu avec amour pour la beauté afro&nbsp;&middot;&nbsp;Cheveux,
           peau, parfum

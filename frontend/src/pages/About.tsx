@@ -12,7 +12,7 @@ const About = () => {
             Célébrer la beauté <em>afro et métissée</em>, chaque jour.
           </h1>
           <p className={styles.lede}>
-            Afrométis est née d'une conviction simple : nous méritons une
+            Feeling Beauty est née d'une conviction simple : nous méritons une
             beauté qui nous ressemble, des produits qui prennent soin de nos
             cheveux, de notre peau et de notre identité — sans compromis.
           </p>

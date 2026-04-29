@@ -116,7 +116,7 @@ const Contact = () => {
               <Mail size={20} />
             </div>
             <h3>Email</h3>
-            <a href="mailto:hello@afrometis.com">hello@afrometis.com</a>
+            <a href="mailto:hello@feelingbeauty.com">hello@feelingbeauty.com</a>
             <p>Réponse sous 24h ouvrées</p>
           </div>
           <div className={styles.infoCard}>

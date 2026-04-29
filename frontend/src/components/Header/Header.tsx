@@ -48,8 +48,8 @@ const Header = () => {
           </button>
 
           <Link to="/" className={styles.logo} data-testid="header-logo">
-            <span className={styles.logoMark}>A</span>
-            <span className={styles.logoText}>Afrométis</span>
+            <span className={styles.logoMark}>F</span>
+            <span className={styles.logoText}>Feeling Beauty</span>
           </Link>
 
           <nav className={styles.nav} aria-label="Principal">
