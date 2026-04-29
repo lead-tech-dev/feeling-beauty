@@ -1,0 +1,113 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.home {
+  display: flex;
+  flex-direction: column;
+}
+
+.editorial {
+  background: $color-primary;
+  color: $color-bg;
+  padding-block: clamp(3rem, 7vw, 6rem);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -10% auto auto -10%;
+    width: 50%;
+    height: 60%;
+    background: radial-gradient(
+      ellipse at center,
+      rgba($color-accent, 0.18) 0%,
+      transparent 65%
+    );
+    pointer-events: none;
+  }
+}
+
+.editorialInner {
+  @include container;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  position: relative;
+
+  @include breakpoint-down($bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.editorialMedia {
+  border-radius: $radius-lg;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border: 4px solid $color-accent;
+  box-shadow: $shadow-lg;
+  transform: rotate(-1.5deg);
+  transition: transform 0.7s $ease-out;
+
+  &:hover {
+    transform: rotate(0deg) scale(1.02);
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.editorialContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.editorialEyebrow {
+  @include caption;
+  color: $color-accent;
+}
+
+.editorialTitle {
+  font-family: $font-heading;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  line-height: 1.1;
+  margin: 0;
+  color: $color-bg;
+
+  em {
+    font-style: italic;
+    color: $color-accent;
+  }
+}
+
+.editorialContent p {
+  color: rgba($color-bg, 0.85);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 50ch;
+}
+
+.editorialCta {
+  align-self: flex-start;
+  display: inline-block;
+  padding: 1rem 1.75rem;
+  border-radius: $radius-full;
+  background: $color-accent;
+  color: $color-text;
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  margin-top: 0.5rem;
+  transition: background-color $transition-base, transform $transition-base;
+
+  &:hover {
+    background: $color-bg;
+    color: $color-primary;
+    transform: translateY(-2px);
+  }
+}

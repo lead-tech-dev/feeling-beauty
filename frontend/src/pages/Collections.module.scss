@@ -1,0 +1,161 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.page {
+  background: $color-bg;
+}
+
+.header {
+  background: linear-gradient(
+    180deg,
+    $color-bg-alt 0%,
+    $color-bg 100%
+  );
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  border-bottom: 1px solid $color-border;
+}
+
+.headerInner {
+  @include container($container-narrow);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.eyebrow {
+  @include caption;
+  color: $color-secondary;
+}
+
+.title {
+  font-family: $font-heading;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1;
+  margin: 0;
+
+  em {
+    font-style: italic;
+    color: $color-secondary;
+  }
+}
+
+.subtitle {
+  color: $color-text-muted;
+  max-width: 50ch;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.categories {
+  @include container;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.categoryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.catCard {
+  display: flex;
+  flex-direction: column;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  transition: transform $transition-base, box-shadow $transition-base,
+    border-color $transition-base;
+  color: $color-text;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: $color-primary;
+    box-shadow: $shadow-md;
+
+    .catImg img {
+      transform: scale(1.06);
+    }
+  }
+}
+
+.catImg {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: $color-bg-alt;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s $ease-out;
+  }
+}
+
+.catBody {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  h3 {
+    font-family: $font-heading;
+    font-size: 1.6rem;
+    margin: 0;
+    color: $color-primary;
+  }
+
+  p {
+    color: $color-text-muted;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+}
+
+.catCta {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: $color-secondary;
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+}
+
+.allProducts {
+  @include container;
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 7vw, 6rem);
+}
+
+.allHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+
+  h2 {
+    font-family: $font-heading;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    margin: 0;
+  }
+}
+
+.count {
+  font-size: 0.85rem;
+  color: $color-text-muted;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+
+  @include breakpoint-down($bp-sm) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+}

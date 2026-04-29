@@ -1,0 +1,102 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.section {
+  @include container;
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.eyebrow {
+  @include caption;
+  color: $color-secondary;
+}
+
+.title {
+  font-family: $font-heading;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.1;
+  margin: 0.4rem 0 0;
+}
+
+.headRight {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: $color-secondary;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid $color-secondary;
+  padding-bottom: 0.15rem;
+  transition: color $transition-base, border-color $transition-base;
+
+  &:hover {
+    color: $color-primary;
+    border-color: $color-primary;
+  }
+}
+
+.controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ctrl {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-full;
+  border: 1px solid $color-border;
+  background: $color-surface;
+  color: $color-text;
+  transition: background-color $transition-base, color $transition-base,
+    border-color $transition-base;
+
+  &:hover {
+    background: $color-primary;
+    border-color: $color-primary;
+    color: $color-bg;
+  }
+}
+
+.track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(240px, 1fr);
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 0.5rem;
+
+  @include breakpoint-up($bp-md) {
+    grid-auto-columns: minmax(280px, 1fr);
+  }
+
+  @include breakpoint-up($bp-lg) {
+    grid-auto-columns: minmax(305px, 1fr);
+  }
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.slide {
+  scroll-snap-align: start;
+  min-width: 0;
+}

@@ -1,0 +1,50 @@
+@use "../../styles/variables" as *;
+
+.marquee {
+  background: $color-primary;
+  color: $color-bg;
+  padding: 1rem 0;
+  overflow: hidden;
+  border-block: 1px solid rgba($color-bg, 0.08);
+}
+
+.track {
+  display: inline-flex;
+  gap: 3rem;
+  white-space: nowrap;
+  animation: scroll 40s linear infinite;
+  will-change: transform;
+}
+
+.item {
+  font-family: $font-heading;
+  font-size: 1.5rem;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 3rem;
+
+  &::after {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: $color-accent;
+  }
+}
+
+.star {
+  color: $color-accent;
+  font-size: 1.5rem;
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-33.333%);
+  }
+}

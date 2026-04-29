@@ -1,0 +1,188 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.page {
+  background: $color-bg;
+}
+
+.banner {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  min-height: 320px;
+  color: $color-bg;
+  display: flex;
+  align-items: flex-end;
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.bannerOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba($color-primary-dark, 0.55) 0%,
+    rgba($color-primary-dark, 0.85) 100%
+  );
+}
+
+.bannerInner {
+  @include container;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: rgba($color-bg, 0.85);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+
+  a {
+    transition: color $transition-base;
+    &:hover {
+      color: $color-accent;
+    }
+  }
+
+  span {
+    opacity: 0.5;
+  }
+}
+
+.title {
+  font-family: $font-heading;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  line-height: 1;
+  color: $color-bg;
+  margin: 0.4rem 0 0.5rem;
+}
+
+.subtitle {
+  color: rgba($color-bg, 0.88);
+  max-width: 60ch;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.toolbar {
+  @include container;
+  padding-block: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid $color-border;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  padding: 0.55rem 1.05rem;
+  border-radius: $radius-full;
+  border: 1px solid $color-border;
+  background: $color-surface;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: $color-text;
+  transition: background-color $transition-base, color $transition-base,
+    border-color $transition-base;
+
+  &:hover {
+    border-color: $color-primary;
+    color: $color-primary;
+  }
+
+  &.active {
+    background: $color-primary;
+    border-color: $color-primary;
+    color: $color-bg;
+  }
+}
+
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  label {
+    font-size: 0.82rem;
+    color: $color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+
+  select {
+    padding: 0.55rem 0.85rem;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    background: $color-surface;
+    font-size: 0.85rem;
+    color: $color-text;
+    cursor: pointer;
+
+    &:focus {
+      outline: none;
+      border-color: $color-primary;
+    }
+  }
+}
+
+.products {
+  @include container;
+  padding-block: 2rem clamp(3rem, 6vw, 5rem);
+}
+
+.count {
+  font-size: 0.85rem;
+  color: $color-text-muted;
+  margin-bottom: 1.25rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+
+  @include breakpoint-down($bp-sm) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+.empty {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: $color-text-muted;
+}
+
+.btn {
+  @include button-primary;
+  margin-top: 1rem;
+}
+
+.notFound {
+  text-align: center;
+  padding: 8rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+
+  h1 {
+    font-family: $font-heading;
+    color: $color-primary;
+  }
+}

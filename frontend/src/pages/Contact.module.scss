@@ -1,0 +1,206 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.page {
+  @include container;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.eyebrow {
+  @include caption;
+  color: $color-secondary;
+}
+
+.title {
+  font-family: $font-heading;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  line-height: 1;
+  margin: 0;
+
+  em {
+    font-style: italic;
+    color: $color-secondary;
+  }
+}
+
+.subtitle {
+  color: $color-text-muted;
+  max-width: 50ch;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+
+  @include breakpoint-down($bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.formCol {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+
+  @include breakpoint-down($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+
+  span {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $color-text-muted;
+    font-weight: 600;
+  }
+
+  input,
+  select,
+  textarea {
+    background: $color-bg;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    padding: 0.85rem 1rem;
+    font-family: $font-body;
+    font-size: 0.95rem;
+    color: $color-text;
+    transition: border-color $transition-base, background-color $transition-base;
+
+    &:focus {
+      outline: none;
+      border-color: $color-primary;
+      background: $color-surface;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 130px;
+  }
+}
+
+.submit {
+  @include button-primary;
+  align-self: flex-start;
+  padding: 1rem 1.75rem;
+  border-radius: $radius-full;
+
+  svg {
+    transition: transform $transition-base;
+  }
+
+  &:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+.success {
+  font-size: 0.85rem;
+  color: $color-success;
+  font-weight: 500;
+}
+
+.sideCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-content: start;
+
+  @include breakpoint-down($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.infoCard {
+  background: $color-bg-alt;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: background-color $transition-base, border-color $transition-base,
+    transform $transition-base;
+
+  &:hover {
+    background: $color-surface;
+    border-color: $color-primary;
+    transform: translateY(-3px);
+
+    .infoIcon {
+      background: $color-primary;
+      color: $color-bg;
+    }
+  }
+
+  h3 {
+    font-family: $font-heading;
+    color: $color-primary;
+    font-size: 1.25rem;
+    margin: 0.25rem 0 0;
+  }
+
+  a {
+    color: $color-text;
+    font-weight: 500;
+    transition: color $transition-base;
+
+    &:hover {
+      color: $color-secondary;
+    }
+  }
+
+  span {
+    font-weight: 500;
+  }
+
+  p {
+    font-size: 0.78rem;
+    color: $color-text-muted;
+    margin: 0.15rem 0 0;
+  }
+}
+
+.infoIcon {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-full;
+  background: $color-primary;
+  color: $color-bg;
+  margin-bottom: 0.25rem;
+  transition: background-color $transition-base, color $transition-base;
+}

@@ -1,0 +1,74 @@
+// Afrometis Design Tokens
+// Organic & Earthy / Vibrant African
+
+// Colors
+$color-primary: #0A3D31;        // Deep Emerald
+$color-primary-light: #14523F;
+$color-primary-dark: #062B22;
+
+$color-secondary: #C96A4E;      // Terracotta
+$color-secondary-light: #DC8265;
+$color-secondary-dark: #A6533C;
+
+$color-accent: #D49A36;         // Warm Gold/Ochre
+$color-accent-light: #E5B25A;
+$color-accent-dark: #A87822;
+
+$color-bg: #FAF7F2;             // Warm Cream
+$color-bg-alt: #F2EBDD;         // Slightly darker cream
+$color-surface: #FFFFFF;
+
+$color-text: #1A2B26;           // Near-black emerald
+$color-text-muted: #5C736A;
+$color-text-inverse: #FAF7F2;
+
+$color-border: #E5DFD3;
+$color-border-strong: #D2C8B5;
+
+$color-success: #2E7D32;
+$color-error: #D32F2F;
+
+// Typography
+$font-heading: 'Cormorant Garamond', 'Times New Roman', serif;
+$font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+$font-mono: 'JetBrains Mono', monospace;
+
+// Spacing scale
+$space-xs: 0.25rem;
+$space-sm: 0.5rem;
+$space-md: 1rem;
+$space-lg: 2rem;
+$space-xl: 4rem;
+$space-xxl: 8rem;
+
+// Radii
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 16px;
+$radius-full: 9999px;
+
+// Shadows
+$shadow-sm: 0 1px 2px rgba(10, 61, 49, 0.06);
+$shadow-md: 0 4px 16px rgba(10, 61, 49, 0.08);
+$shadow-lg: 0 12px 40px rgba(10, 61, 49, 0.12);
+
+// Layout
+$container-max: 1400px;
+$container-narrow: 1100px;
+
+// Breakpoints
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+// Transitions
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+$ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+$transition-base: 0.3s $ease-out;
+$transition-slow: 0.6s $ease-out;
+
+// Z-indexes
+$z-header: 50;
+$z-drawer: 100;
+$z-modal: 200;

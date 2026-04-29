@@ -1,0 +1,275 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba($color-text, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity $transition-base;
+  z-index: $z-drawer;
+
+  &.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100dvh;
+  width: min(90%, 460px);
+  background: $color-bg;
+  z-index: calc(#{$z-drawer} + 1);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.45s $ease-out;
+  box-shadow: -20px 0 60px rgba($color-text, 0.15);
+
+  &.open {
+    transform: translateX(0);
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid $color-border;
+
+  h3 {
+    font-family: $font-heading;
+    font-size: 1.6rem;
+    margin: 0.1rem 0 0;
+    color: $color-primary;
+  }
+}
+
+.eyebrow {
+  @include caption;
+}
+
+.close {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-full;
+  color: $color-text;
+
+  &:hover {
+    background: $color-bg-alt;
+  }
+}
+
+.list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem 1rem;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 1rem;
+  padding: 1rem 0.5rem;
+  border-bottom: 1px solid $color-border;
+  align-items: flex-start;
+}
+
+.thumb {
+  display: block;
+  width: 80px;
+  aspect-ratio: 1;
+  border-radius: $radius-md;
+  overflow: hidden;
+  background: $color-bg-alt;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 0.4rem;
+  }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.brand {
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $color-text-muted;
+  font-weight: 600;
+}
+
+.name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: $color-text;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+
+  &:hover {
+    color: $color-secondary;
+  }
+}
+
+.itemFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid $color-border;
+  border-radius: $radius-full;
+
+  button {
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: $color-text;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+
+  span {
+    min-width: 26px;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+}
+
+.price {
+  font-family: $font-heading;
+  font-size: 1.05rem;
+  color: $color-primary;
+}
+
+.remove {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-full;
+  color: $color-text-muted;
+
+  &:hover {
+    color: $color-error;
+    background: rgba($color-error, 0.1);
+  }
+}
+
+.footer {
+  border-top: 1px solid $color-border;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: $color-bg;
+}
+
+.subtotal {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: $color-text;
+
+  span:last-child {
+    font-family: $font-heading;
+    font-size: 1.4rem;
+    color: $color-primary;
+  }
+}
+
+.note {
+  font-size: 0.8rem;
+  color: $color-text-muted;
+  margin: 0;
+}
+
+.checkout {
+  @include button-primary;
+  width: 100%;
+  padding: 1rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.continue {
+  width: 100%;
+  text-align: center;
+  font-size: 0.85rem;
+  color: $color-text-muted;
+  padding: 0.5rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  gap: 0.6rem;
+
+  h4 {
+    font-family: $font-heading;
+    font-size: 1.5rem;
+    color: $color-primary;
+    margin: 0.25rem 0 0;
+  }
+
+  p {
+    color: $color-text-muted;
+    max-width: 26ch;
+  }
+}
+
+.emptyIcon {
+  width: 76px;
+  height: 76px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-full;
+  background: $color-bg-alt;
+  color: $color-primary;
+  margin-bottom: 0.5rem;
+}
+
+.emptyCta {
+  @include button-primary;
+  margin-top: 0.5rem;
+}

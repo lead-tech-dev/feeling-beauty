@@ -1,0 +1,251 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.hero {
+  position: relative;
+  background: $color-bg;
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(2rem, 6vw, 6rem);
+  overflow: hidden;
+}
+
+.grid {
+  @include container;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+
+  @include breakpoint-down($bp-md) {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  animation: slideRight 0.8s $ease-out both;
+}
+
+.eyebrow {
+  @include caption;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: $color-secondary;
+  }
+}
+
+.title {
+  font-family: $font-heading;
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.95;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: $color-text;
+  margin: 0;
+
+  em {
+    font-style: italic;
+    color: $color-secondary;
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0.06em;
+      left: 0;
+      width: 100%;
+      height: 0.12em;
+      background: $color-accent;
+      z-index: -1;
+      opacity: 0.55;
+    }
+  }
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: $color-text-muted;
+  max-width: 36ch;
+  line-height: 1.65;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.primary {
+  @include button-primary;
+  padding: 1.05rem 1.85rem;
+  border-radius: $radius-full;
+  font-size: 0.92rem;
+
+  svg {
+    transition: transform $transition-base;
+  }
+
+  &:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  font-family: $font-body;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: $color-text;
+  padding: 1.05rem 0.5rem;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid $color-text;
+  transition: color $transition-base, border-color $transition-base;
+
+  &:hover {
+    color: $color-secondary;
+    border-color: $color-secondary;
+  }
+}
+
+.trust {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: $color-text-muted;
+
+  strong {
+    color: $color-text;
+  }
+}
+
+.stars {
+  display: inline-flex;
+  gap: 1px;
+  color: $color-accent;
+}
+
+.visual {
+  position: relative;
+  animation: slideLeft 0.8s $ease-out both;
+}
+
+.imgWrap {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  background: $color-primary;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s $ease-out;
+  }
+
+  &:hover img {
+    transform: scale(1.04);
+  }
+}
+
+.bgShape {
+  position: absolute;
+  inset: auto -8% -8% auto;
+  width: 70%;
+  height: 70%;
+  background: $color-accent;
+  border-radius: $radius-lg;
+  z-index: -1;
+  opacity: 0.4;
+  transform: rotate(-3deg);
+}
+
+.tagPrimary,
+.tagSecondary {
+  position: absolute;
+  background: $color-bg;
+  padding: 0.85rem 1.15rem;
+  border-radius: $radius-md;
+  box-shadow: $shadow-md;
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  border: 1px solid $color-border;
+
+  span {
+    font-family: $font-heading;
+    font-size: 1.6rem;
+    color: $color-primary;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  small {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: $color-text-muted;
+    font-weight: 600;
+  }
+}
+
+.tagPrimary {
+  top: 8%;
+  left: -5%;
+  animation: floatY 5s ease-in-out infinite;
+}
+
+.tagSecondary {
+  bottom: 8%;
+  right: -5%;
+  animation: floatY 5s ease-in-out infinite reverse;
+
+  span {
+    color: $color-secondary;
+  }
+}
+
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
